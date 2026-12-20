@@ -1,0 +1,79 @@
+{
+  "cash": 10000.0,
+  "quantity": 0.0,
+  "entry": null,
+  "prices": [
+    {
+      "time": "2026-12-20T23:49:54+00:00",
+      "price": 43443.7
+    }
+  ],
+  "trades": [],
+  "agents": [
+    {
+      "name": "Manager",
+      "floor": 5,
+      "status": "completed",
+      "detail": "Zyklus koordiniert (regelbasiert)"
+    },
+    {
+      "name": "Marktanalyst",
+      "floor": 4,
+      "status": "completed",
+      "detail": "BTC/EUR: 43443.70 EUR"
+    },
+    {
+      "name": "Strategie",
+      "floor": 3,
+      "status": "completed",
+      "detail": "Signal: WARMUP; 1 Beobachtungen"
+    },
+    {
+      "name": "Risiko",
+      "floor": 2,
+      "status": "completed",
+      "detail": "Max. 10% des Bargelds je Einstieg; kein Hebel"
+    },
+    {
+      "name": "Trader",
+      "floor": 1,
+      "status": "completed",
+      "detail": "Keine Aktion"
+    },
+    {
+      "name": "Auditor",
+      "floor": 0,
+      "status": "completed",
+      "detail": "Bilanz: 10000.00 EUR"
+    },
+    {
+      "name": "KI-Research",
+      "floor": 4,
+      "status": "offline",
+      "detail": "KI-API noch nicht verbunden"
+    },
+    {
+      "name": "KI-News",
+      "floor": 4,
+      "status": "offline",
+      "detail": "KI-API noch nicht verbunden"
+    },
+    {
+      "name": "Backtester",
+      "floor": 2,
+      "status": "offline",
+      "detail": "Noch nicht implementiert"
+    },
+    {
+      "name": "Optimierer",
+      "floor": 3,
+      "status": "offline",
+      "detail": "Noch nicht implementiert"
+    }
+  ],
+  "equity": 10000.0,
+  "updated": "2026-12-20T23:49:54+00:00",
+  "price": 43443.7,
+  "signal": "WARMUP",
+  "mode": "PAPER_ONLY"
+}

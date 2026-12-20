@@ -1,0 +1,25 @@
+name: Paper Trading – Testlauf
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paper-trading
+  cancel-in-progress: false
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: cd tower && python3 -m unittest -v
+      - name: Paper-Trading-Zyklus
+        run: python3 tower/engine.py
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tower/state.json
+          git diff --cached --quiet || git commit -m "Update paper trading simulation"
+          git push

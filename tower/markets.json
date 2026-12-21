@@ -1,0 +1,27 @@
+{
+  "mode": "PAPER_ONLY",
+  "execution_enabled": false,
+  "primary": {
+    "symbol": "NQ",
+    "name": "E-mini Nasdaq-100 futures",
+    "currency": "USD",
+    "point_value": 20,
+    "tick_size": 0.25,
+    "strategies": ["VWAP", "EMA50", "ORB15"],
+    "data_status": "not_connected"
+  },
+  "comparison": {
+    "symbol": "QQQ",
+    "instrument": "options",
+    "expiry_selection": null,
+    "strategies": ["VWAP", "EMA50", "ORB15"],
+    "data_status": "option_quotes_required"
+  },
+  "risk": {
+    "contracts_per_trade": null,
+    "stop_loss_points": null,
+    "take_profit_points": null,
+    "daily_loss_limit_usd": null,
+    "daily_profit_limit_usd": null
+  }
+}

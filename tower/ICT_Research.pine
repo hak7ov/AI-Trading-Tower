@@ -1,0 +1,197 @@
+//@version=6
+strategy("AI Tower · ICT Research (simulation only)", overlay=true, pyramiding=0, initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=2.5, slippage=1, margin_long=0, margin_short=0, process_orders_on_close=true)
+
+// Native TradingView Strategy Tester only. No external data export or orders.
+// Research approximation: latest three-candle FVG, wick rejection, prior US RTH
+// and rolling/session liquidity targets, closed 60m/15m bias, optional ES SMT.
+// Margin is not modeled. 5m is a separate strategy hypothesis, not a 1m test.
+if not timeframe.isminutes or (timeframe.multiplier != 1 and timeframe.multiplier != 5)
+    runtime.error("Use a standard 1-minute or 5-minute NQ chart.")
+
+string es = input.symbol("CME_MINI:ES1!", "ES comparison")
+int sweepLen = input.int(15, "Swing lookback (bars)", minval=3)
+int rejWindow = input.int(10, "Rejection validity (bars)", minval=1)
+bool strict15 = input.bool(false, "Require 15m alignment")
+bool useInverse = input.bool(true, "Allow inverse FVG")
+float trailR = input.float(1.0, "Trailing distance (R)", minval=0.25, step=0.25)
+bool useTrail = input.bool(true, "Trail after +1R")
+int startDate = input.time(timestamp("01 Nov 2026 00:00 +0000"), "Research start")
+int endDate = input.time(timestamp("21 Dec 2026 23:59 +0000"), "Research end")
+float tick = syminfo.mintick
+
+bool london = not na(time(timeframe.period, "0800-1200:23456", "Europe/London"))
+bool ny = not na(time(timeframe.period, "0930-1130:23456", "America/New_York"))
+int area = london ? 1 : ny ? 2 : 0
+int londonDate = year(time, "Europe/London") * 10000 + month(time, "Europe/London") * 100 + dayofmonth(time, "Europe/London")
+int nyDate = year(time, "America/New_York") * 10000 + month(time, "America/New_York") * 100 + dayofmonth(time, "America/New_York")
+int token = area == 1 ? londonDate * 10 + 1 : area == 2 ? nyDate * 10 + 2 : 0
+bool newSession = area > 0 and token != nz(token[1], 0)
+int londonEnd = hour(time_close, "Europe/London") * 60 + minute(time_close, "Europe/London")
+int nyEnd = hour(time_close, "America/New_York") * 60 + minute(time_close, "America/New_York")
+bool lastBar = (london and londonEnd >= 720) or (ny and nyEnd >= 690)
+var int count = 0
+var float sessHi = na
+var float sessLo = na
+if newSession
+    count := 0
+    sessHi := na
+    sessLo := na
+
+// Prior completed regular NY cash session; do not use partial initial days.
+bool rth = not na(time(timeframe.period, "0930-1600:23456", "America/New_York"))
+var float rthHi = na
+var float rthLo = na
+var int rthBars = 0
+var float pdHi = na
+var float pdLo = na
+if rth and (not rth[1] or nyDate != nyDate[1])
+    rthHi := high
+    rthLo := low
+    rthBars := 1
+else if rth
+    rthHi := math.max(nz(rthHi, high), high)
+    rthLo := math.min(nz(rthLo, low), low)
+    rthBars += 1
+if rth and nyEnd == 960 and rthBars == int(390/timeframe.multiplier)
+    pdHi := rthHi
+    pdLo := rthLo
+
+[htf1,htf2] = request.security(syminfo.tickerid, "60", [close[1],close[2]], lookahead=barmerge.lookahead_on)
+[mid1,mid2] = request.security(syminfo.tickerid, "15", [close[1],close[2]], lookahead=barmerge.lookahead_on)
+int bias60 = htf1 > htf2 ? 1 : htf1 < htf2 ? -1 : 0
+int bias15 = mid1 > mid2 ? 1 : mid1 < mid2 ? -1 : 0
+float priorHigh = ta.highest(high[1], sweepLen)
+float priorLow = ta.lowest(low[1], sweepLen)
+[eHigh,eLow,ePriorHi,ePriorLo] = request.security(es, timeframe.period, [high,low,ta.highest(high[1],sweepLen),ta.lowest(low[1],sweepLen)], gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off)
+bool nHi = high >= priorHigh + tick
+bool nLo = low <= priorLow - tick
+bool eHi = eHigh > ePriorHi
+bool eLo = eLow < ePriorLo
+bool bullSMT = not na(eLow) and nLo != eLo and nHi == eHi
+bool bearSMT = not na(eHigh) and nHi != eHi and nLo == eLo
+int bullAge = ta.barssince(bullSMT)
+int bearAge = ta.barssince(bearSMT)
+bool bullConfirm = not na(bullAge) and bullAge <= 4
+bool bearConfirm = not na(bearAge) and bearAge <= 4
+
+float body = math.max(math.abs(close-open), tick)
+bool reclaimLow = (low < priorLow and close > priorLow) or (not na(pdLo) and low < pdLo and close > pdLo) or (not na(sessLo) and low < sessLo and close > sessLo)
+bool reclaimHigh = (high > priorHigh and close < priorHigh) or (not na(pdHi) and high > pdHi and close < pdHi) or (not na(sessHi) and high > sessHi and close < sessHi)
+bool rejectLong = math.min(open,close)-low >= body*0.5 and (reclaimLow or (bullSMT and eLo and not nLo and close > open))
+bool rejectShort = high-math.max(open,close) >= body*0.5 and (reclaimHigh or (bearSMT and eHi and not nHi and close < open))
+var int rejDir = 0
+var int rejAt = na
+var float rejWick = na
+var int zoneDir = 0
+var int zoneAt = na
+var float zoneLo = na
+var float zoneHi = na
+var bool inverted = false
+if newSession or area == 0
+    rejDir := 0
+    zoneDir := 0
+if area > 0 and rejectLong != rejectShort
+    rejDir := rejectLong ? 1 : -1
+    rejAt := bar_index
+    rejWick := rejectLong ? low : high
+
+int setup = 0
+bool setupInverse = false
+if zoneDir != 0 and bar_index-zoneAt <= 60 and bar_index > zoneAt
+    bool through = zoneDir == 1 ? close < zoneLo : close > zoneHi
+    bool touched = high >= zoneLo and low <= zoneHi
+    bool respected = touched and (zoneDir == 1 ? close > zoneHi : close < zoneLo)
+    if through
+        if useInverse and not inverted
+            zoneDir := -zoneDir
+            zoneAt := bar_index
+            inverted := true
+        else
+            zoneDir := 0
+    else if respected
+        if rejDir == zoneDir and not na(rejAt) and bar_index-rejAt <= rejWindow and bias60 == zoneDir and (not strict15 or bias15 == zoneDir)
+            setup := zoneDir
+            setupInverse := inverted
+        zoneDir := 0
+if area > 0 and area[1] == area and area[2] == area
+    if low >= high[2]+tick
+        zoneDir := 1
+        zoneLo := high[2]
+        zoneHi := low
+        zoneAt := bar_index
+        inverted := false
+    else if high <= low[2]-tick
+        zoneDir := -1
+        zoneLo := high
+        zoneHi := low[2]
+        zoneAt := bar_index
+        inverted := false
+
+nearestAbove(float entry, float a, float b, float c) =>
+    float result = na
+    if not na(a) and a > entry
+        result := a
+    if not na(b) and b > entry
+        result := na(result) ? b : math.min(result,b)
+    if not na(c) and c > entry
+        result := na(result) ? c : math.min(result,c)
+    result
+
+nearestBelow(float entry, float a, float b, float c) =>
+    float result = na
+    if not na(a) and a < entry
+        result := a
+    if not na(b) and b < entry
+        result := na(result) ? b : math.max(result,b)
+    if not na(c) and c < entry
+        result := na(result) ? c : math.max(result,c)
+    result
+
+var float sl = na
+var float tp = na
+var float risk = na
+var float best = na
+bool canEnter = barstate.isconfirmed and area > 0 and not lastBar and count < 3 and strategy.position_size == 0 and time >= startDate and time <= endDate
+if canEnter and setup != 0
+    float estimated = close+setup*tick
+    float stop = rejWick-setup*tick
+    float target = setup==1 ? nearestAbove(estimated,priorHigh,sessHi,pdHi) : nearestBelow(estimated,priorLow,sessLo,pdLo)
+    float r = setup*(estimated-stop)
+    if r >= tick and not na(target) and setup*(target-estimated) >= r
+        sl := stop
+        tp := target
+        risk := r
+        best := estimated
+        count += 1
+        rejDir := 0
+        string tag = (setupInverse ? "IFVG" : "FVG") + (setup==1 ? (bullConfirm ? " + SMT" : "") : (bearConfirm ? " + SMT" : ""))
+        if setup == 1
+            strategy.entry("L",strategy.long,comment=tag)
+            strategy.exit("LX","L",stop=sl,limit=tp)
+        else
+            strategy.entry("S",strategy.short,comment=tag)
+            strategy.exit("SX","S",stop=sl,limit=tp)
+
+if strategy.position_size > 0
+    best := math.max(nz(best, strategy.position_avg_price), high)
+    if useTrail and best-strategy.position_avg_price >= risk
+        sl := math.max(sl,math.round_to_mintick(best-risk*trailR))
+    strategy.exit("LX","L",stop=sl,limit=tp)
+else if strategy.position_size < 0
+    best := math.min(nz(best, strategy.position_avg_price), low)
+    if useTrail and strategy.position_avg_price-best >= risk
+        sl := math.min(sl,math.round_to_mintick(best+risk*trailR))
+    strategy.exit("SX","S",stop=sl,limit=tp)
+if strategy.position_size != 0 and (lastBar or area == 0 or time > endDate)
+    strategy.close_all(comment="Session end",immediately=true)
+if area > 0
+    sessHi := math.max(nz(sessHi,high),high)
+    sessLo := math.min(nz(sessLo,low),low)
+
+plot(pdHi,"Prior US RTH High",color=color.new(color.fuchsia,25),style=plot.style_stepline)
+plot(pdLo,"Prior US RTH Low",color=color.new(color.aqua,25),style=plot.style_stepline)
+plot(strategy.position_size != 0 ? sl : na,"Stop / Trail",color=color.red,style=plot.style_linebr)
+plot(strategy.position_size != 0 ? tp : na,"Liquidity target",color=color.green,style=plot.style_linebr)
+bgcolor(area==1 ? color.new(color.blue,92) : area==2 ? color.new(color.purple,92) : na)
+plotshape(bullSMT and area>0,title="Bullish SMT",style=shape.circle,location=location.belowbar,color=color.aqua,size=size.tiny)
+plotshape(bearSMT and area>0,title="Bearish SMT",style=shape.circle,location=location.abovebar,color=color.orange,size=size.tiny)

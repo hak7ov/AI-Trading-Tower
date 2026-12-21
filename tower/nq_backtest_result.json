@@ -1,0 +1,215 @@
+{
+  "mode": "HISTORICAL_PAPER_ONLY",
+  "instrument": "NQ continuous proxy",
+  "sessions": 4,
+  "train_sessions": 2,
+  "holdout_sessions": 2,
+  "fee_roundtrip_usd": 5.0,
+  "slippage_market_stop_ticks": 1,
+  "point_value": 20.0,
+  "strategies": [
+    {
+      "name": "VWAP",
+      "stop_points": 40,
+      "target_points": 80,
+      "train": {
+        "trades": 17,
+        "net_usd": 660.0,
+        "win_pct": 35.3,
+        "closed_drawdown_usd": 8100.0
+      },
+      "holdout": {
+        "trades": 4,
+        "net_usd": -835.0,
+        "win_pct": 25.0,
+        "closed_drawdown_usd": 2430.0
+      },
+      "variants": [
+        {
+          "stop": 10,
+          "target": 10,
+          "trades": 34,
+          "net_usd": -1470.0,
+          "win_pct": 41.2,
+          "closed_drawdown_usd": 2130.0
+        },
+        {
+          "stop": 10,
+          "target": 20,
+          "trades": 34,
+          "net_usd": -485.0,
+          "win_pct": 32.4,
+          "closed_drawdown_usd": 1730.0
+        },
+        {
+          "stop": 20,
+          "target": 20,
+          "trades": 33,
+          "net_usd": -650.0,
+          "win_pct": 48.5,
+          "closed_drawdown_usd": 2885.0
+        },
+        {
+          "stop": 20,
+          "target": 40,
+          "trades": 29,
+          "net_usd": -1045.0,
+          "win_pct": 31.0,
+          "closed_drawdown_usd": 3690.0
+        },
+        {
+          "stop": 40,
+          "target": 40,
+          "trades": 21,
+          "net_usd": -2565.0,
+          "win_pct": 42.9,
+          "closed_drawdown_usd": 4110.0
+        },
+        {
+          "stop": 40,
+          "target": 80,
+          "trades": 17,
+          "net_usd": 660.0,
+          "win_pct": 35.3,
+          "closed_drawdown_usd": 8100.0
+        }
+      ]
+    },
+    {
+      "name": "EMA50",
+      "stop_points": 40,
+      "target_points": 80,
+      "train": {
+        "trades": 16,
+        "net_usd": 6280.0,
+        "win_pct": 50.0,
+        "closed_drawdown_usd": 4050.0
+      },
+      "holdout": {
+        "trades": 9,
+        "net_usd": -7290.0,
+        "win_pct": 0.0,
+        "closed_drawdown_usd": 7290.0
+      },
+      "variants": [
+        {
+          "stop": 10,
+          "target": 10,
+          "trades": 34,
+          "net_usd": -255.0,
+          "win_pct": 50.0,
+          "closed_drawdown_usd": 1335.0
+        },
+        {
+          "stop": 10,
+          "target": 20,
+          "trades": 33,
+          "net_usd": 935.0,
+          "win_pct": 39.4,
+          "closed_drawdown_usd": 1680.0
+        },
+        {
+          "stop": 20,
+          "target": 20,
+          "trades": 31,
+          "net_usd": 2585.0,
+          "win_pct": 61.3,
+          "closed_drawdown_usd": 1230.0
+        },
+        {
+          "stop": 20,
+          "target": 40,
+          "trades": 29,
+          "net_usd": 1365.0,
+          "win_pct": 37.9,
+          "closed_drawdown_usd": 4125.0
+        },
+        {
+          "stop": 40,
+          "target": 40,
+          "trades": 17,
+          "net_usd": 2280.0,
+          "win_pct": 58.8,
+          "closed_drawdown_usd": 4065.0
+        },
+        {
+          "stop": 40,
+          "target": 80,
+          "trades": 16,
+          "net_usd": 6280.0,
+          "win_pct": 50.0,
+          "closed_drawdown_usd": 4050.0
+        }
+      ]
+    },
+    {
+      "name": "ORB15",
+      "stop_points": 40,
+      "target_points": 80,
+      "train": {
+        "trades": 12,
+        "net_usd": 4710.0,
+        "win_pct": 50.0,
+        "closed_drawdown_usd": 4050.0
+      },
+      "holdout": {
+        "trades": 4,
+        "net_usd": 3975.0,
+        "win_pct": 75.0,
+        "closed_drawdown_usd": 810.0
+      },
+      "variants": [
+        {
+          "stop": 10,
+          "target": 10,
+          "trades": 20,
+          "net_usd": -2175.0,
+          "win_pct": 25.0,
+          "closed_drawdown_usd": 2370.0
+        },
+        {
+          "stop": 10,
+          "target": 20,
+          "trades": 20,
+          "net_usd": -1175.0,
+          "win_pct": 25.0,
+          "closed_drawdown_usd": 1570.0
+        },
+        {
+          "stop": 20,
+          "target": 20,
+          "trades": 20,
+          "net_usd": -985.0,
+          "win_pct": 45.0,
+          "closed_drawdown_usd": 2140.0
+        },
+        {
+          "stop": 20,
+          "target": 40,
+          "trades": 18,
+          "net_usd": -180.0,
+          "win_pct": 33.3,
+          "closed_drawdown_usd": 3335.0
+        },
+        {
+          "stop": 40,
+          "target": 40,
+          "trades": 13,
+          "net_usd": 705.0,
+          "win_pct": 53.8,
+          "closed_drawdown_usd": 3255.0
+        },
+        {
+          "stop": 40,
+          "target": 80,
+          "trades": 12,
+          "net_usd": 4710.0,
+          "win_pct": 50.0,
+          "closed_drawdown_usd": 4050.0
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-20T20:04:54.957278-05:00",
+  "note": "Short historical sample; no daily cap, margin simulation, actual executions or live P&L. Closed-trade drawdown only."
+}

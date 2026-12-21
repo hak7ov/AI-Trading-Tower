@@ -98,9 +98,10 @@ def ai_agents(state, key=None, client=call_groq):
         return
     context = {"market": "BTC/EUR", "simulation": True,
                "prices": state["prices"][-24:], "signal": state["signal"],
-               "cash": state["cash"], "position": state["quantity"], "equity": state["equity"]}
+               "cash": state["cash"], "position": state["quantity"], "equity": state["equity"],
+               "simulation_assumptions": {"fee_per_trade": FEE, "slippage_per_trade": SLIPPAGE, "position_fraction": POSIT_SIZE, "liquidity": "not modeled", "leverage": False}}
     for agent, role in [(research, "Du bist Markt-Researcher. Bewerte ausschließlich die vorhandenen Preisbeobachtungen und die Aussagekraft des Testsignals."),
-                        (reviewer, "Du bist ein unabhängiger Risiko-Prüfer. Nenne Schwächen der Beobachtung und des Simulationsansatzes; keine Order auslösen.")]:
+                        (reviewer, "Du bist ein unabhängiger Risiko-Prüfer. Nenne Schwächen der Beobachtung und des Simulationsansatzes; berücksichtige die angegebenen modellierten Gebühren und Slippage; keine Order auslösen.")]:
         try:
             answer = client(key, role, context)
             # Never persist a credential, even if a test client echoed it.
@@ -140,6 +141,10 @@ def main():
         if agent["name"].startswith("KI-"):
             # Markdown summary is intentionally status-only.
             summary += f"- {agent['name']}: {agent['status']}\n"
+    summary += "\n### Trading Tower · Status des letzten Zyklus\n\n| Etage | Mitarbeiter | Status |\n| --- | --- | --- |\n"
+    for agent in sorted(state["agents"], key=lambda a: -a["floor"]):
+        status = "✅ Fertig" if agent["status"] == "completed" else "⚪ Inaktiv"
+        summary += f"| {agent['floor']} | {agent['name']} | {status} |\n"
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:

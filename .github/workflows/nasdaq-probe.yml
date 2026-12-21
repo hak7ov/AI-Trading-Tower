@@ -1,0 +1,23 @@
+name: Nasdaq – Daten- und Signaltest
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nasdaq-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test signal logic
+        run: python tower/nasdaq_signals.py
+      - name: Install research data client
+        run: python -m pip install yfinance
+      - name: Check recent complete NQ and QQQ sessions
+        run: python tower/market_probe.py

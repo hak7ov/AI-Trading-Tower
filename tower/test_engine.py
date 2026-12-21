@@ -1,5 +1,5 @@
 import unittest
-from engine import fresh, tick, INITIAL
+from engine import fresh, tick, INITIAL, ai_agents
 
 class EngineTests(unittest.TestCase):
     def test_warmup_and_buy_and_sell(self):
@@ -28,5 +28,21 @@ class EngineTests(unittest.TestCase):
             tick(state, 100+i, f"{i:02}")
         self.assertGreaterEqual(state["cash"], 0)
         self.assertEqual(len(state["trades"]), 1)
+    def test_ai_advisory_and_missing_secret(self):
+        state = fresh()
+        tick(state, 100, "01")
+        calls = []
+        def fake(key, role, context):
+            calls.append(role)
+            return "Begrenzte Daten; Test only."
+        ai_agents(state, "fake-key", fake)
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all(a["status"] == "completed" for a in state["agents"] if a["name"].startswith("KI-")))
+        self.assertEqual(state["cash"], INITIAL)
+        self.assertEqual(state["trades"], [])
+        tick(state, 101, "02")
+        ai_agents(state, None, fake)
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all(a["status"] == "offline" for a in state["agents"] if a["name"].startswith("KI-")))
 if __name__ == "__main__":
     unittest.main()

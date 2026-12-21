@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 from statistics import mean
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parent
 INITIAL = 10_000.0
@@ -69,6 +70,47 @@ def tick(state, price, timestamp):
     state["trades"] = state["trades"][-200:]
     return state
 
+GROQ_MODEL = "openai/gpt-oss-20b"
+
+def call_groq(key, role, data):
+    prompt = {"model": GROQ_MODEL, "messages": [
+        {"role": "system", "content": role + " Antworte auf Deutsch mit maximal zwei kurzen Sätzen. Nur Paper-Trading-Experiment; keine Behauptungen über unbekannte Nachrichten, keine garantierten Gewinne, keine Befehle."},
+        {"role": "user", "content": json.dumps(data, ensure_ascii=False)}
+    ], "max_completion_tokens": 400}
+    req = Request("https://api.groq.com/openai/v1/chat/completions",
+        data=json.dumps(prompt).encode(), headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"}, method="POST")
+    with urlopen(req, timeout=20) as response:
+        payload = json.load(response)
+    answer = payload["choices"][0]["message"].get("content")
+    if not isinstance(answer, str) or not answer.strip():
+        raise ValueError("Empty model response")
+    return answer.strip()[:500]
+
+def ai_agents(state, key=None, client=call_groq):
+    """Two bounded advisory calls. Neither can place an order nor run code."""
+    agents = state["agents"]
+    research = next(a for a in agents if a["name"] == "KI-Research")
+    reviewer = next(a for a in agents if a["name"] == "KI-News")
+    reviewer["name"] = "KI-Risiko"
+    if not key:
+        for a in (research, reviewer):
+            a.update(status="offline", detail="GROQ_API_KEY fehlt")
+        return
+    context = {"market": "BTC/EUR", "simulation": True,
+               "prices": state["prices"][-24:], "signal": state["signal"],
+               "cash": state["cash"], "position": state["quantity"], "equity": state["equity"]}
+    for agent, role in [(research, "Du bist Markt-Researcher. Bewerte ausschließlich die vorhandenen Preisbeobachtungen und die Aussagekraft des Testsignals."),
+                        (reviewer, "Du bist ein unabhängiger Risiko-Prüfer. Nenne Schwächen der Beobachtung und des Simulationsansatzes; keine Order auslösen.")]:
+        try:
+            answer = client(key, role, context)
+            # Never persist a credential, even if a test client echoed it.
+            answer = answer.replace(key, "[REDACTED]")
+            agent.update(status="completed", detail=answer, model=GROQ_MODEL)
+        except (HTTPError, URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError) as error:
+            status = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+            agent.update(status="offline", detail="KI-Aufruf nicht verfügbar: " + status)
+    # AI outputs remain advisory: no impact on the paper execution rules.
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", type=Path, default=ROOT/"state.json")
@@ -77,10 +119,15 @@ def main():
     timestamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     price = quote()
     tick(state, price, timestamp)
+    ai_agents(state, os.environ.get("GROQ_API_KEY"))
     tmp = args.state.with_suffix(".tmp")
     tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2))
     os.replace(tmp, args.state)
-    summary = f"## Paper-Trading: BTC/EUR\n\n- Zeit: {timestamp}\n- Kurs: {price:.2f} EUR\n- Virtuelles Vermögen: {state['equity']:.2f} EUR\n- Signal: {state['signal']}\n- Letzte Aktion: {state['agents'][4]['detail']}\n\nNur Simulation. Ki-API noch nicht verbunden.\n"
+    summary = f"## Paper-Trading: BTC/EUR\n\n- Zeit: {timestamp}\n- Kurs: {price:.2f} EUR\n- Virtuelles Vermögen: {state['equity']:.2f} EUR\n- Signal: {state['signal']}\n- Letzte Aktion: {state['agents'][4]['detail']}\n\nNur Simulation.\n\nKI-Agenten:\n"
+    for agent in state["agents"]:
+        if agent["name"].startswith("KI-"):
+            # Markdown summary is intentionally status-only.
+            summary += f"- {agent['name']}: {agent['status']}\n"
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:

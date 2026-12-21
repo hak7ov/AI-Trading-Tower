@@ -1,0 +1,146 @@
+{
+  "mode": "ICT_RESEARCH_ONLY",
+  "updated": "2026-12-21T01:28:57.076271+00:00",
+  "sessions": 6,
+  "train_sessions": 2,
+  "holdout_sessions": 4,
+  "variants": [
+    {
+      "window": 5,
+      "strict_15m": false,
+      "train": {
+        "trades": 5,
+        "net_usd": 990.0,
+        "win_pct": 40.0,
+        "closed_drawdown_usd": 975.0,
+        "smt_confirmed": 4,
+        "inverse": 1,
+        "pool_hits": 1
+      },
+      "holdout": {
+        "trades": 7,
+        "net_usd": -1760.0,
+        "win_pct": 28.6,
+        "closed_drawdown_usd": 2225.0,
+        "smt_confirmed": 5,
+        "inverse": 2,
+        "pool_hits": 1
+      }
+    },
+    {
+      "window": 5,
+      "strict_15m": true,
+      "train": {
+        "trades": 1,
+        "net_usd": 285.0,
+        "win_pct": 100.0,
+        "closed_drawdown_usd": 0,
+        "smt_confirmed": 1,
+        "inverse": 0,
+        "pool_hits": 0
+      },
+      "holdout": {
+        "trades": 2,
+        "net_usd": -625.0,
+        "win_pct": 0.0,
+        "closed_drawdown_usd": 625.0,
+        "smt_confirmed": 1,
+        "inverse": 0,
+        "pool_hits": 0
+      }
+    },
+    {
+      "window": 10,
+      "strict_15m": false,
+      "train": {
+        "trades": 5,
+        "net_usd": 990.0,
+        "win_pct": 40.0,
+        "closed_drawdown_usd": 975.0,
+        "smt_confirmed": 4,
+        "inverse": 1,
+        "pool_hits": 1
+      },
+      "holdout": {
+        "trades": 8,
+        "net_usd": -1780.0,
+        "win_pct": 25.0,
+        "closed_drawdown_usd": 2245.0,
+        "smt_confirmed": 6,
+        "inverse": 3,
+        "pool_hits": 1
+      }
+    },
+    {
+      "window": 10,
+      "strict_15m": true,
+      "train": {
+        "trades": 1,
+        "net_usd": 285.0,
+        "win_pct": 100.0,
+        "closed_drawdown_usd": 0,
+        "smt_confirmed": 1,
+        "inverse": 0,
+        "pool_hits": 0
+      },
+      "holdout": {
+        "trades": 2,
+        "net_usd": -625.0,
+        "win_pct": 0.0,
+        "closed_drawdown_usd": 625.0,
+        "smt_confirmed": 1,
+        "inverse": 0,
+        "pool_hits": 0
+      }
+    },
+    {
+      "window": 20,
+      "strict_15m": false,
+      "train": {
+        "trades": 5,
+        "net_usd": 990.0,
+        "win_pct": 40.0,
+        "closed_drawdown_usd": 975.0,
+        "smt_confirmed": 4,
+        "inverse": 1,
+        "pool_hits": 1
+      },
+      "holdout": {
+        "trades": 8,
+        "net_usd": -1780.0,
+        "win_pct": 25.0,
+        "closed_drawdown_usd": 2245.0,
+        "smt_confirmed": 6,
+        "inverse": 3,
+        "pool_hits": 1
+      }
+    },
+    {
+      "window": 20,
+      "strict_15m": true,
+      "train": {
+        "trades": 1,
+        "net_usd": 285.0,
+        "win_pct": 100.0,
+        "closed_drawdown_usd": 0,
+        "smt_confirmed": 1,
+        "inverse": 0,
+        "pool_hits": 0
+      },
+      "holdout": {
+        "trades": 2,
+        "net_usd": -625.0,
+        "win_pct": 0.0,
+        "closed_drawdown_usd": 625.0,
+        "smt_confirmed": 1,
+        "inverse": 0,
+        "pool_hits": 0
+      }
+    }
+  ],
+  "note": "Mechanical approximations; previous day = US RTH. 60m close direction dominant, optional 15m alignment. Nearest known pool target, wick stop, 1R trail. Max 3 entries per session combined within this separate model. News data absent. No live trades.",
+  "ai": {
+    "research": "Stelle für alle Trades den Parameter inverse auf 0, um inverse Positionen zu vermeiden.  \nFühre ein Paper‑Trading‑Experiment durch und prüfe, ob die Gewinnquote bei allen Window‑Größen über 50 % steigt.",
+    "risk": "Die sehr hohen Gewinnzahlen bei nur wenigen Trades deuten auf mögliche Überanpassung und Look‑Ahead‑Bias hin. Eine falsifizierbare Verbesserung wäre, die Strategie durch Walk‑Forward‑Validierung zu testen und ihre Performance auf einem unabhängigen Hold‑Out‑Datensatz zu prüfen."
+  }
+}

@@ -94,5 +94,36 @@
       "execution_filter_active": false,
       "confirmation_lookback_closed_bars": 5
     }
+  },
+  "research_models": {
+    "ICT_REJECTION": {
+      "status": "historical_research",
+      "patterns": [
+        "rejection_wick",
+        "FVG_respect",
+        "inverse_FVG_retest",
+        "prior_US_RTH_high_low",
+        "session_liquidity",
+        "ES_SMT"
+      ],
+      "higher_timeframes": [
+        60,
+        15
+      ],
+      "target": "nearest_known_pool",
+      "risk": "rejection_wick_stop_1R_trail",
+      "variants": 6,
+      "ai_advisory_only": true
+    }
+  },
+  "research_review": {
+    "windows_days": [
+      30,
+      60
+    ],
+    "status": "planned_more_historical_data_required",
+    "negative_net_action": "retire_or_version_and_retest",
+    "validation": "chronological_held_out_data",
+    "auto_live_changes": false
   }
 }

@@ -1,0 +1,528 @@
+{
+  "mode": "SESSION_TRAIL_RESEARCH",
+  "instrument": "NQ continuous proxy",
+  "comparison": "ES continuous proxy",
+  "updated": "2026-12-21T01:25:25.691112+00:00",
+  "sessions": 8,
+  "train_sessions": 4,
+  "holdout_sessions": 4,
+  "variants": [
+    {
+      "initial_stop": 20,
+      "target": 40,
+      "trail_activation": null,
+      "trail_distance": null,
+      "train": {
+        "trades": 12,
+        "net_usd": -100.0,
+        "win_pct": 33.3,
+        "closed_drawdown_usd": 1665.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 12,
+          "net_usd": -100.0,
+          "win_pct": 33.3,
+          "closed_drawdown_usd": 1665.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 2,
+            "net_usd": 385.0,
+            "win_pct": 50.0,
+            "closed_drawdown_usd": 410.0
+          },
+          "VWAP": {
+            "trades": 9,
+            "net_usd": -1280.0,
+            "win_pct": 22.2,
+            "closed_drawdown_usd": 1665.0
+          },
+          "EMA50": {
+            "trades": 1,
+            "net_usd": 795.0,
+            "win_pct": 100.0,
+            "closed_drawdown_usd": 0
+          }
+        }
+      },
+      "holdout": {
+        "trades": 10,
+        "net_usd": 1925.0,
+        "win_pct": 50.0,
+        "closed_drawdown_usd": 820.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 10,
+          "net_usd": 1925.0,
+          "win_pct": 50.0,
+          "closed_drawdown_usd": 820.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 5,
+            "net_usd": 360.0,
+            "win_pct": 40.0,
+            "closed_drawdown_usd": 820.0
+          },
+          "VWAP": {
+            "trades": 5,
+            "net_usd": 1565.0,
+            "win_pct": 60.0,
+            "closed_drawdown_usd": 410.0
+          },
+          "EMA50": {
+            "trades": 0,
+            "net_usd": 0,
+            "win_pct": null,
+            "closed_drawdown_usd": 0
+          }
+        }
+      }
+    },
+    {
+      "initial_stop": 20,
+      "target": 40,
+      "trail_activation": 20,
+      "trail_distance": 10,
+      "train": {
+        "trades": 12,
+        "net_usd": -825.0,
+        "win_pct": 41.7,
+        "closed_drawdown_usd": 1665.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 12,
+          "net_usd": -825.0,
+          "win_pct": 41.7,
+          "closed_drawdown_usd": 1665.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 3,
+            "net_usd": 235.0,
+            "win_pct": 66.7,
+            "closed_drawdown_usd": 410.0
+          },
+          "VWAP": {
+            "trades": 9,
+            "net_usd": -1060.0,
+            "win_pct": 33.3,
+            "closed_drawdown_usd": 1255.0
+          },
+          "EMA50": {
+            "trades": 0,
+            "net_usd": 0,
+            "win_pct": null,
+            "closed_drawdown_usd": 0
+          }
+        }
+      },
+      "holdout": {
+        "trades": 10,
+        "net_usd": 1725.0,
+        "win_pct": 60.0,
+        "closed_drawdown_usd": 820.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 10,
+          "net_usd": 1725.0,
+          "win_pct": 60.0,
+          "closed_drawdown_usd": 820.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 5,
+            "net_usd": 1375.0,
+            "win_pct": 80.0,
+            "closed_drawdown_usd": 410.0
+          },
+          "VWAP": {
+            "trades": 5,
+            "net_usd": 350.0,
+            "win_pct": 40.0,
+            "closed_drawdown_usd": 410.0
+          },
+          "EMA50": {
+            "trades": 0,
+            "net_usd": 0,
+            "win_pct": null,
+            "closed_drawdown_usd": 0
+          }
+        }
+      }
+    },
+    {
+      "initial_stop": 20,
+      "target": 40,
+      "trail_activation": 20,
+      "trail_distance": 20,
+      "train": {
+        "trades": 12,
+        "net_usd": -1350.0,
+        "win_pct": 41.7,
+        "closed_drawdown_usd": 1665.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 12,
+          "net_usd": -1350.0,
+          "win_pct": 41.7,
+          "closed_drawdown_usd": 1665.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 3,
+            "net_usd": -145.0,
+            "win_pct": 66.7,
+            "closed_drawdown_usd": 410.0
+          },
+          "VWAP": {
+            "trades": 9,
+            "net_usd": -1205.0,
+            "win_pct": 33.3,
+            "closed_drawdown_usd": 1255.0
+          },
+          "EMA50": {
+            "trades": 0,
+            "net_usd": 0,
+            "win_pct": null,
+            "closed_drawdown_usd": 0
+          }
+        }
+      },
+      "holdout": {
+        "trades": 10,
+        "net_usd": 1990.0,
+        "win_pct": 60.0,
+        "closed_drawdown_usd": 820.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 10,
+          "net_usd": 1990.0,
+          "win_pct": 60.0,
+          "closed_drawdown_usd": 820.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 5,
+            "net_usd": 1785.0,
+            "win_pct": 80.0,
+            "closed_drawdown_usd": 410.0
+          },
+          "VWAP": {
+            "trades": 5,
+            "net_usd": 205.0,
+            "win_pct": 40.0,
+            "closed_drawdown_usd": 530.0
+          },
+          "EMA50": {
+            "trades": 0,
+            "net_usd": 0,
+            "win_pct": null,
+            "closed_drawdown_usd": 0
+          }
+        }
+      }
+    },
+    {
+      "initial_stop": 40,
+      "target": 80,
+      "trail_activation": null,
+      "trail_distance": null,
+      "train": {
+        "trades": 12,
+        "net_usd": -7315.0,
+        "win_pct": 8.3,
+        "closed_drawdown_usd": 7315.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 12,
+          "net_usd": -7315.0,
+          "win_pct": 8.3,
+          "closed_drawdown_usd": 7315.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 3,
+            "net_usd": -2430.0,
+            "win_pct": 0.0,
+            "closed_drawdown_usd": 2430.0
+          },
+          "VWAP": {
+            "trades": 9,
+            "net_usd": -4885.0,
+            "win_pct": 11.1,
+            "closed_drawdown_usd": 4885.0
+          },
+          "EMA50": {
+            "trades": 0,
+            "net_usd": 0,
+            "win_pct": null,
+            "closed_drawdown_usd": 0
+          }
+        }
+      },
+      "holdout": {
+        "trades": 9,
+        "net_usd": 2330.0,
+        "win_pct": 44.4,
+        "closed_drawdown_usd": 1620.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 9,
+          "net_usd": 2330.0,
+          "win_pct": 44.4,
+          "closed_drawdown_usd": 1620.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 3,
+            "net_usd": 2380.0,
+            "win_pct": 66.7,
+            "closed_drawdown_usd": 810.0
+          },
+          "VWAP": {
+            "trades": 4,
+            "net_usd": 1570.0,
+            "win_pct": 50.0,
+            "closed_drawdown_usd": 810.0
+          },
+          "EMA50": {
+            "trades": 2,
+            "net_usd": -1620.0,
+            "win_pct": 0.0,
+            "closed_drawdown_usd": 1620.0
+          }
+        }
+      }
+    },
+    {
+      "initial_stop": 40,
+      "target": 80,
+      "trail_activation": 40,
+      "trail_distance": 20,
+      "train": {
+        "trades": 12,
+        "net_usd": -4305.0,
+        "win_pct": 25.0,
+        "closed_drawdown_usd": 4305.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 12,
+          "net_usd": -4305.0,
+          "win_pct": 25.0,
+          "closed_drawdown_usd": 4305.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 2,
+            "net_usd": -400.0,
+            "win_pct": 50.0,
+            "closed_drawdown_usd": 810.0
+          },
+          "VWAP": {
+            "trades": 9,
+            "net_usd": -5500.0,
+            "win_pct": 11.1,
+            "closed_drawdown_usd": 5500.0
+          },
+          "EMA50": {
+            "trades": 1,
+            "net_usd": 1595.0,
+            "win_pct": 100.0,
+            "closed_drawdown_usd": 0
+          }
+        }
+      },
+      "holdout": {
+        "trades": 10,
+        "net_usd": -1195.0,
+        "win_pct": 40.0,
+        "closed_drawdown_usd": 2305.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 10,
+          "net_usd": -1195.0,
+          "win_pct": 40.0,
+          "closed_drawdown_usd": 2305.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 3,
+            "net_usd": 955.0,
+            "win_pct": 66.7,
+            "closed_drawdown_usd": 810.0
+          },
+          "VWAP": {
+            "trades": 4,
+            "net_usd": 280.0,
+            "win_pct": 50.0,
+            "closed_drawdown_usd": 810.0
+          },
+          "EMA50": {
+            "trades": 3,
+            "net_usd": -2430.0,
+            "win_pct": 0.0,
+            "closed_drawdown_usd": 2430.0
+          }
+        }
+      }
+    },
+    {
+      "initial_stop": 40,
+      "target": 80,
+      "trail_activation": 40,
+      "trail_distance": 40,
+      "train": {
+        "trades": 12,
+        "net_usd": -5000.0,
+        "win_pct": 25.0,
+        "closed_drawdown_usd": 5000.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 12,
+          "net_usd": -5000.0,
+          "win_pct": 25.0,
+          "closed_drawdown_usd": 5000.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 2,
+            "net_usd": -720.0,
+            "win_pct": 50.0,
+            "closed_drawdown_usd": 810.0
+          },
+          "VWAP": {
+            "trades": 9,
+            "net_usd": -5875.0,
+            "win_pct": 11.1,
+            "closed_drawdown_usd": 5875.0
+          },
+          "EMA50": {
+            "trades": 1,
+            "net_usd": 1595.0,
+            "win_pct": 100.0,
+            "closed_drawdown_usd": 0
+          }
+        }
+      },
+      "holdout": {
+        "trades": 10,
+        "net_usd": -1975.0,
+        "win_pct": 40.0,
+        "closed_drawdown_usd": 2705.0,
+        "confirmed": 0,
+        "max_entries_session": 3,
+        "confirmed_metrics": {
+          "trades": 0,
+          "net_usd": 0,
+          "win_pct": null,
+          "closed_drawdown_usd": 0
+        },
+        "unconfirmed_metrics": {
+          "trades": 10,
+          "net_usd": -1975.0,
+          "win_pct": 40.0,
+          "closed_drawdown_usd": 2705.0
+        },
+        "strategies": {
+          "ORB15": {
+            "trades": 3,
+            "net_usd": 975.0,
+            "win_pct": 66.7,
+            "closed_drawdown_usd": 810.0
+          },
+          "VWAP": {
+            "trades": 4,
+            "net_usd": -520.0,
+            "win_pct": 50.0,
+            "closed_drawdown_usd": 810.0
+          },
+          "EMA50": {
+            "trades": 3,
+            "net_usd": -2430.0,
+            "win_pct": 0.0,
+            "closed_drawdown_usd": 2430.0
+          }
+        }
+      }
+    }
+  ],
+  "note": "No variant chosen. SMT is a logged confirmation only. News missing; 1 position and max 3 entries per session across all bots. Stops update after closed candles. Same fixed profit target for each initial stop pair. Tiny historical sample; no actual trades."
+}

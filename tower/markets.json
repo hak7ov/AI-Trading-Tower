@@ -66,5 +66,16 @@
     "comparison_window_minutes": 15,
     "automatic_feed_connected": false,
     "automatic_entry_block": false
+  },
+  "indicators": {
+    "SMT": {
+      "compare_symbol": "ES",
+      "trade_es": false,
+      "mode": "research_confirmation_only",
+      "lookback_bars": 15,
+      "bar_interval": "1m",
+      "data": "synchronized_continuous_futures_proxies",
+      "execution_filter_active": false
+    }
   }
 }

@@ -10,6 +10,10 @@
     {
       "time": "2026-12-21T00:15:24+00:00",
       "price": 43285.6
+    },
+    {
+      "time": "2026-12-21T00:24:26+00:00",
+      "price": 43286.8
     }
   ],
   "trades": [],
@@ -24,13 +28,13 @@
       "name": "Marktanalyst",
       "floor": 4,
       "status": "completed",
-      "detail": "BTC/EUR: 43285.60 EUR"
+      "detail": "BTC/EUR: 43286.80 EUR"
     },
     {
       "name": "Strategie",
       "floor": 3,
       "status": "completed",
-      "detail": "Signal: WARMUP; 2 Beobachtungen"
+      "detail": "Signal: WARMUP; 3 Beobachtungen"
     },
     {
       "name": "Risiko",
@@ -53,14 +57,16 @@
     {
       "name": "KI-Research",
       "floor": 4,
-      "status": "offline",
-      "detail": "KI-Aufruf nicht verfügbar: HTTP 403"
+      "status": "completed",
+      "detail": "Die Preisbeobachtungen zeigen einen leichten Rückgang von 43 443,7 EUR auf 43 286,8 EUR mit minimaler Schwankung. Das Signal „WARMUP“ weist darauf hin, dass zurzeit keine Handelsaktivität vorgesehen ist, sondern lediglich die Marktbedingungen beobachtet werden.",
+      "model": "openai/gpt-oss-20b"
     },
     {
       "name": "KI-Risiko",
       "floor": 4,
-      "status": "offline",
-      "detail": "KI-Aufruf nicht verfügbar: HTTP 403"
+      "status": "completed",
+      "detail": "Die Beobachtung umfasst nur wenige Kurspunkte, sodass Muster unzuverlässig sind.  \nDer Simulationsansatz ignoriert Handelskosten, Slippage und Liquiditätsengpässe, was reale Performance verzerrt.",
+      "model": "openai/gpt-oss-20b"
     },
     {
       "name": "Backtester",
@@ -76,8 +82,8 @@
     }
   ],
   "equity": 10000.0,
-  "updated": "2026-12-21T00:15:24+00:00",
-  "price": 43285.6,
+  "updated": "2026-12-21T00:24:26+00:00",
+  "price": 43286.8,
   "signal": "WARMUP",
   "mode": "PAPER_ONLY"
 }

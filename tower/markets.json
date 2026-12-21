@@ -7,14 +7,22 @@
     "currency": "USD",
     "point_value": 20,
     "tick_size": 0.25,
-    "strategies": ["VWAP", "EMA50", "ORB15"],
-    "data_status": "not_connected"
+    "strategies": [
+      "VWAP",
+      "EMA50",
+      "ORB15"
+    ],
+    "data_status": "historical_probe_successful_live_feed_not_connected"
   },
   "comparison": {
     "symbol": "QQQ",
     "instrument": "options",
     "expiry_selection": null,
-    "strategies": ["VWAP", "EMA50", "ORB15"],
+    "strategies": [
+      "VWAP",
+      "EMA50",
+      "ORB15"
+    ],
     "data_status": "option_quotes_required"
   },
   "risk": {
@@ -23,5 +31,40 @@
     "take_profit_points": null,
     "daily_loss_limit_usd": null,
     "daily_profit_limit_usd": null
+  },
+  "sessions": {
+    "status": "provisional_not_enforced_yet",
+    "max_entries_per_session_across_bots": 3,
+    "windows": [
+      {
+        "name": "London",
+        "timezone": "Europe/London",
+        "start": "08:00",
+        "end": "12:00"
+      },
+      {
+        "name": "New York Open",
+        "timezone": "America/New_York",
+        "start": "09:30",
+        "end": "11:30"
+      }
+    ]
+  },
+  "news": {
+    "mode": "comparison_only_prototype",
+    "reference": "https://www.forexfactory.com/calendar",
+    "relevant_currencies": [
+      "USD",
+      "GBP",
+      "EUR"
+    ],
+    "priority": "USD",
+    "impact": [
+      "high",
+      "medium"
+    ],
+    "comparison_window_minutes": 15,
+    "automatic_feed_connected": false,
+    "automatic_entry_block": false
   }
 }

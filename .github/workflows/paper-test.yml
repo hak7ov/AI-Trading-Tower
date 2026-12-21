@@ -1,6 +1,8 @@
 name: Paper Trading – Testlauf
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -9,7 +11,7 @@ concurrency:
 jobs:
   simulation:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
       - name: Tests

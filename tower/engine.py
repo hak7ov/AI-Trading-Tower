@@ -76,9 +76,9 @@ def call_groq(key, role, data):
     prompt = {"model": GROQ_MODEL, "messages": [
         {"role": "system", "content": role + " Antworte auf Deutsch mit maximal zwei kurzen Sätzen. Nur Paper-Trading-Experiment; keine Behauptungen über unbekannte Nachrichten, keine garantierten Gewinne, keine Befehle."},
         {"role": "user", "content": json.dumps(data, ensure_ascii=False)}
-    ], "max_completion_tokens": 400}
+    ], "max_completion_tokens": 1000}
     req = Request("https://api.groq.com/openai/v1/chat/completions",
-        data=json.dumps(prompt).encode(), headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"}, method="POST")
+        data=json.dumps(prompt).encode(), headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "AI-Trading-Tower/1.1"}, method="POST")
     with urlopen(req, timeout=20) as response:
         payload = json.load(response)
     answer = payload["choices"][0]["message"].get("content")
@@ -108,6 +108,18 @@ def ai_agents(state, key=None, client=call_groq):
             agent.update(status="completed", detail=answer, model=GROQ_MODEL)
         except (HTTPError, URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError) as error:
             status = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+            if isinstance(error, HTTPError):
+                # Report only a small allow-list of error identifiers, never body or headers.
+                body = error.read(2048).decode("utf-8", errors="replace")
+                if "1010" in body:
+                    status += " (Client-Signatur)"
+                else:
+                    try:
+                        code = json.loads(body).get("error", {}).get("code")
+                        if code in {"model_permission_denied", "permission_denied", "model_not_found", "invalid_api_key", "rate_limit_exceeded", "organization_restricted", "project_restricted", "model_decommissioned"}:
+                            status += " (" + code + ")"
+                    except (ValueError, AttributeError, TypeError):
+                        pass
             agent.update(status="offline", detail="KI-Aufruf nicht verfügbar: " + status)
     # AI outputs remain advisory: no impact on the paper execution rules.
 

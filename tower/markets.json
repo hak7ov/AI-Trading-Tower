@@ -30,10 +30,26 @@
     "stop_loss_points": null,
     "take_profit_points": null,
     "daily_loss_limit_usd": null,
-    "daily_profit_limit_usd": null
+    "daily_profit_limit_usd": null,
+    "trailing_stop": {
+      "status": "experimental_historical_test",
+      "update": "each_completed_candle_after_activation",
+      "only_tighten": true,
+      "activation": "1R",
+      "initial_stops_points": [
+        20,
+        40
+      ],
+      "test_distances_points": [
+        10,
+        20,
+        40
+      ],
+      "selected_distance": null
+    }
   },
   "sessions": {
-    "status": "provisional_not_enforced_yet",
+    "status": "enforced_in_new_historical_test_not_live",
     "max_entries_per_session_across_bots": 3,
     "windows": [
       {
@@ -71,11 +87,12 @@
     "SMT": {
       "compare_symbol": "ES",
       "trade_es": false,
-      "mode": "research_confirmation_only",
+      "mode": "additional_confirmation_not_required",
       "lookback_bars": 15,
       "bar_interval": "1m",
       "data": "synchronized_continuous_futures_proxies",
-      "execution_filter_active": false
+      "execution_filter_active": false,
+      "confirmation_lookback_closed_bars": 5
     }
   }
 }

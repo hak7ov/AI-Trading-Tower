@@ -2,128 +2,166 @@
   "mode": "PAPER_ONLY",
   "execution_enabled": false,
   "primary": {
-    "symbol": "NQ",
-    "name": "E-mini Nasdaq-100 futures",
-    "currency": "USD",
-    "point_value": 20,
-    "tick_size": 0.25,
-    "strategies": [
-      "VWAP",
-      "EMA50",
-      "ORB15"
-    ],
-    "data_status": "historical_probe_successful_live_feed_not_connected"
-  },
-  "comparison": {
     "symbol": "QQQ",
-    "instrument": "options",
-    "expiry_selection": null,
-    "strategies": [
-      "VWAP",
-      "EMA50",
-      "ORB15"
+    "instrument": "options research; ETF directional proxy only",
+    "strategy": "NOISE_BAND_BREAKOUT",
+    "option_data_status": "missing",
+    "strike": null,
+    "expiry": null
+  },
+  "rules": {
+    "timezone": "America/New_York",
+    "opening_range": [
+      "09:30",
+      "09:45"
     ],
-    "data_status": "option_quotes_required"
+    "entry_window": [
+      "10:00",
+      "14:00"
+    ],
+    "check_every_min": 10,
+    "max_trades_per_day": 1,
+    "noise_lookback_sessions": 20,
+    "noise_multiplier": 1.25,
+    "atr_days": 5,
+    "atr_buffer": 0.3,
+    "vwap_filter": true,
+    "trail_activation_atr": 4,
+    "trail_retracement_fraction": 0.5,
+    "mandatory_exit": "15:45",
+    "initial_stop": null
   },
-  "risk": {
-    "contracts_per_trade": null,
-    "stop_loss_points": null,
-    "take_profit_points": null,
-    "daily_loss_limit_usd": null,
-    "daily_profit_limit_usd": null,
-    "trailing_stop": {
-      "status": "experimental_historical_test",
-      "update": "each_completed_candle_after_activation",
-      "only_tighten": true,
-      "activation": "1R",
-      "initial_stops_points": [
-        20,
-        40
-      ],
-      "test_distances_points": [
-        10,
-        20,
-        40
-      ],
-      "selected_distance": null
-    }
-  },
-  "sessions": {
-    "status": "enforced_in_new_historical_test_not_live",
-    "max_entries_per_session_across_bots": 3,
-    "windows": [
-      {
-        "name": "London",
-        "timezone": "Europe/London",
-        "start": "08:00",
-        "end": "12:00"
+  "previous_models": {
+    "status": "archived",
+    "configuration": {
+      "mode": "PAPER_ONLY",
+      "execution_enabled": false,
+      "primary": {
+        "symbol": "NQ",
+        "name": "E-mini Nasdaq-100 futures",
+        "currency": "USD",
+        "point_value": 20,
+        "tick_size": 0.25,
+        "strategies": [
+          "VWAP",
+          "EMA50",
+          "ORB15"
+        ],
+        "data_status": "historical_probe_successful_live_feed_not_connected"
       },
-      {
-        "name": "New York Open",
-        "timezone": "America/New_York",
-        "start": "09:30",
-        "end": "11:30"
+      "comparison": {
+        "symbol": "QQQ",
+        "instrument": "options",
+        "expiry_selection": null,
+        "strategies": [
+          "VWAP",
+          "EMA50",
+          "ORB15"
+        ],
+        "data_status": "option_quotes_required"
+      },
+      "risk": {
+        "contracts_per_trade": null,
+        "stop_loss_points": null,
+        "take_profit_points": null,
+        "daily_loss_limit_usd": null,
+        "daily_profit_limit_usd": null,
+        "trailing_stop": {
+          "status": "experimental_historical_test",
+          "update": "each_completed_candle_after_activation",
+          "only_tighten": true,
+          "activation": "1R",
+          "initial_stops_points": [
+            20,
+            40
+          ],
+          "test_distances_points": [
+            10,
+            20,
+            40
+          ],
+          "selected_distance": null
+        }
+      },
+      "sessions": {
+        "status": "enforced_in_new_historical_test_not_live",
+        "max_entries_per_session_across_bots": 3,
+        "windows": [
+          {
+            "name": "London",
+            "timezone": "Europe/London",
+            "start": "08:00",
+            "end": "12:00"
+          },
+          {
+            "name": "New York Open",
+            "timezone": "America/New_York",
+            "start": "09:30",
+            "end": "11:30"
+          }
+        ]
+      },
+      "news": {
+        "mode": "comparison_only_prototype",
+        "reference": "https://www.forexfactory.com/calendar",
+        "relevant_currencies": [
+          "USD",
+          "GBP",
+          "EUR"
+        ],
+        "priority": "USD",
+        "impact": [
+          "high",
+          "medium"
+        ],
+        "comparison_window_minutes": 15,
+        "automatic_feed_connected": false,
+        "automatic_entry_block": false
+      },
+      "indicators": {
+        "SMT": {
+          "compare_symbol": "ES",
+          "trade_es": false,
+          "mode": "additional_confirmation_not_required",
+          "lookback_bars": 15,
+          "bar_interval": "1m",
+          "data": "synchronized_continuous_futures_proxies",
+          "execution_filter_active": false,
+          "confirmation_lookback_closed_bars": 5
+        }
+      },
+      "research_models": {
+        "ICT_REJECTION": {
+          "status": "historical_research",
+          "patterns": [
+            "rejection_wick",
+            "FVG_respect",
+            "inverse_FVG_retest",
+            "prior_US_RTH_high_low",
+            "session_liquidity",
+            "ES_SMT"
+          ],
+          "higher_timeframes": [
+            60,
+            15
+          ],
+          "target": "nearest_known_pool",
+          "risk": "rejection_wick_stop_1R_trail",
+          "variants": 6,
+          "ai_advisory_only": true
+        }
+      },
+      "research_review": {
+        "windows_days": [
+          30,
+          60
+        ],
+        "status": "planned_more_historical_data_required",
+        "negative_net_action": "retire_or_version_and_retest",
+        "validation": "chronological_held_out_data",
+        "auto_live_changes": false
       }
-    ]
-  },
-  "news": {
-    "mode": "comparison_only_prototype",
-    "reference": "https://www.forexfactory.com/calendar",
-    "relevant_currencies": [
-      "USD",
-      "GBP",
-      "EUR"
-    ],
-    "priority": "USD",
-    "impact": [
-      "high",
-      "medium"
-    ],
-    "comparison_window_minutes": 15,
-    "automatic_feed_connected": false,
-    "automatic_entry_block": false
-  },
-  "indicators": {
-    "SMT": {
-      "compare_symbol": "ES",
-      "trade_es": false,
-      "mode": "additional_confirmation_not_required",
-      "lookback_bars": 15,
-      "bar_interval": "1m",
-      "data": "synchronized_continuous_futures_proxies",
-      "execution_filter_active": false,
-      "confirmation_lookback_closed_bars": 5
     }
   },
-  "research_models": {
-    "ICT_REJECTION": {
-      "status": "historical_research",
-      "patterns": [
-        "rejection_wick",
-        "FVG_respect",
-        "inverse_FVG_retest",
-        "prior_US_RTH_high_low",
-        "session_liquidity",
-        "ES_SMT"
-      ],
-      "higher_timeframes": [
-        60,
-        15
-      ],
-      "target": "nearest_known_pool",
-      "risk": "rejection_wick_stop_1R_trail",
-      "variants": 6,
-      "ai_advisory_only": true
-    }
-  },
-  "research_review": {
-    "windows_days": [
-      30,
-      60
-    ],
-    "status": "planned_more_historical_data_required",
-    "negative_net_action": "retire_or_version_and_retest",
-    "validation": "chronological_held_out_data",
-    "auto_live_changes": false
-  }
+  "source": "https://www.instagram.com/reel/Df_VH7kAh6d/"
 }

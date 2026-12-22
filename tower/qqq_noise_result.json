@@ -1,0 +1,149 @@
+{
+  "mode": "QQQ_UNDERLYING_RESEARCH_ONLY",
+  "source": "https://www.instagram.com/reel/Df_VH7kAh6d/",
+  "data": "Yahoo Finance QQQ 5m, 60d, regular session",
+  "updated": "2026-12-22T23:45:22.181505+00:00",
+  "first_test": "2026-10-27",
+  "last_test": "2026-12-22",
+  "warmup_sessions": 20,
+  "test_sessions": 39,
+  "trades": 15,
+  "wins": 11,
+  "losses": 4,
+  "win_pct": 73.33,
+  "net_return_pct": 9.603,
+  "closed_drawdown_pct": 0.966,
+  "profit_factor": 6.1,
+  "trail_exits": 0,
+  "option_pnl": null,
+  "assumptions": [
+    "5-minute candles, checks every 10 minutes",
+    "20 previous full sessions, absolute dollar noise band x1.25",
+    "5-day SMA true range; VWAP approximate typical-price x volume",
+    "4 times daily ATR in underlying, 50% retracement from favorable excursion; no initial stop disclosed",
+    "No option quotes, strike or DTE selection; hypothetical underlying 1bp per side; no news filter",
+    "Missing/shortened days excluded; no optimization, no forward-looking data"
+  ],
+  "trade_log": [
+    {
+      "date": "2026-10-30",
+      "side": "PUT_SIGNAL",
+      "entry_ny": "12:50",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 0.37103
+    },
+    {
+      "date": "2026-11-02",
+      "side": "PUT_SIGNAL",
+      "entry_ny": "14:00",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 1.00989
+    },
+    {
+      "date": "2026-11-05",
+      "side": "PUT_SIGNAL",
+      "entry_ny": "10:10",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 2.02425
+    },
+    {
+      "date": "2026-11-09",
+      "side": "CALL_SIGNAL",
+      "entry_ny": "11:00",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 0.27041
+    },
+    {
+      "date": "2026-11-13",
+      "side": "PUT_SIGNAL",
+      "entry_ny": "10:10",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": -0.08932
+    },
+    {
+      "date": "2026-11-17",
+      "side": "PUT_SIGNAL",
+      "entry_ny": "10:50",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": -0.87735
+    },
+    {
+      "date": "2026-11-19",
+      "side": "PUT_SIGNAL",
+      "entry_ny": "10:30",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 2.52615
+    },
+    {
+      "date": "2026-11-20",
+      "side": "PUT_SIGNAL",
+      "entry_ny": "11:10",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 2.83119
+    },
+    {
+      "date": "2026-11-25",
+      "side": "CALL_SIGNAL",
+      "entry_ny": "13:20",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 0.46567
+    },
+    {
+      "date": "2026-12-03",
+      "side": "CALL_SIGNAL",
+      "entry_ny": "11:10",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": -0.42052
+    },
+    {
+      "date": "2026-12-04",
+      "side": "PUT_SIGNAL",
+      "entry_ny": "10:10",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 0.01821
+    },
+    {
+      "date": "2026-12-10",
+      "side": "PUT_SIGNAL",
+      "entry_ny": "12:30",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 0.59236
+    },
+    {
+      "date": "2026-12-11",
+      "side": "CALL_SIGNAL",
+      "entry_ny": "11:30",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": -0.43176
+    },
+    {
+      "date": "2026-12-17",
+      "side": "CALL_SIGNAL",
+      "entry_ny": "11:20",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 0.62589
+    },
+    {
+      "date": "2026-12-18",
+      "side": "CALL_SIGNAL",
+      "entry_ny": "11:30",
+      "exit_ny": "15:45",
+      "exit": "TIME_1545",
+      "return_pct": 0.3614
+    }
+  ]
+}

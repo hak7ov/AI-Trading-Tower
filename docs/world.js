@@ -40,7 +40,7 @@ function software(T,surface){
  item(q,()=>{g.save();path(q);g.fillStyle=tex?'#151d41':c;g.fill();
  if(tex){g.clip();g.transform((b[0]-a[0])/tex.width,(b[1]-a[1])/tex.width,(e[0]-a[0])/tex.height,(e[1]-a[1])/tex.height,a[0],a[1]);g.drawImage(tex,0,0)}
  if((m.isMeshStandardMaterial||tex)&&j!==4){g.fillStyle=j===0?'#14284b33':'#080d3690';g.fill()}
- g.restore()})
+ g.restore()},o.userData.depthBias||0)
  }
  });
  list.sort((a,b)=>b[0]-a[0]);for(const [,paint] of list)paint()
@@ -115,14 +115,14 @@ for(const [r,opacity] of [[.035,1],[.09,.45],[.18,.15],[.34,.055]]){
 }
 for(let j=0;j<3;j++){const m=new T.MeshBasicMaterial({transparent:true,depthWrite:false});rings.push(ring(laser,0,0,0,1,m,.025))}
 const flare=glow(laser,0,0,0,3.4,0x69ffdf);
-const room=document.querySelector('.room-scene');skyline(office,55,12,-4);
-box(office,0,-.12,0,14,.2,9,0x172648);
+const room=document.querySelector('.room-scene');skyline(office,65,12,-3);
+box(office,0,-.12,0,14,.2,9,0x172648).userData.depthBias=.006;
 for(let i=-3;i<=3;i++)box(office,i*2,2,-3,.075,6,.1,0x30345a);
-box(office,0,.7,-3,13,.07,.1,0x6daaff,false);
+if(!renderer.cpu)box(office,0,.7,-3,13,.07,.1,0x6daaff,false);
 box(office,0,1,0,4.8,.14,1.65,0x324868);box(office,0,.95,.83,4.8,.045,.045,0x61ffe1,false);
 for(const i of [-1,1])box(office,i*2,.45,0,.16,.9,1.4,0x263957);
 const panel=texture(512,256,()=>{});const monitor=new T.MeshBasicMaterial({map:panel});
-for(let i=-1;i<=1;i++){const g=group(office,i*1.48,1.83,-.44+Math.abs(i)*.27);g.rotation.y=-i*.4;box(g,0,0,0,1.5,1,.1,0x101932);box(g,0,0,.055,1.4,.9,.02,monitor);box(g,0,-.53,0,.11,.5,.1,0x303965)}
+for(let i=-1;i<=1;i++){const g=group(office,i*1.48,1.83,-.44+Math.abs(i)*.27);g.rotation.y=-i*.4;box(g,0,0,0,1.5,1,.1,0x101932);box(g,0,0,.065,1.4,.9,.02,monitor).userData.depthBias=-.0013;box(g,0,-.53,0,.11,.5,.1,0x303965)}
 box(office,0,1.1,.53,1.42,.06,.45,0x121e32);
 for(let i=-6;i<=6;i++)for(let j=-1;j<=1;j++)box(office,i*.103,1.14,.52+j*.12,.078,.018,.08,0x70b0da,false);
 const robot=group(office,0,0,1.46);const white=0xe0f3ff,dark=0x172746;
@@ -152,7 +152,7 @@ function animate(now){
  const pts=replay.day?.points.filter(p=>p[0]<=replay.t)||[];let m=Math.max(.2,...pts.map(p=>Math.abs(p[1])));g.strokeStyle='#7affe7';g.lineWidth=4;g.beginPath();for(const p of pts)g.lineTo(20+p[0]*1.2,145-p[1]*86/m);g.stroke();panel.needsUpdate=true;screenKey=key}
  const active=replay.playing&&specs.slice(0,4).some(v=>v[0]===officeOpen);
  head.rotation.y=.35*Math.sin(t*1.4);head.rotation.x=.15+.05*Math.sin(t*2);hands.forEach((v,i)=>v.rotation.x=active?.075*Math.sin(13*t+i*3):0);
- deskCam.position.set((4.3+.5*Math.sin(t*.38))*Math.max(1,1/cam.aspect),2.85,3.55);deskCam.lookAt(0,1.35,.45)
+ deskCam.position.set((3.5+.45*Math.sin(t*.38))*Math.max(1,1/cam.aspect),2.95,4.35);deskCam.lookAt(0,1.35,.45)
  }else{
  if(orbitOn&&!reduce&&!drag)yaw=orbitBase+.31*Math.sin(t*.27);
  const angle=yaw+.52,r=Math.max(16,21/cam.aspect)/zoom;camera.position.set(r*Math.sin(angle),2+r*.46,r*Math.cos(angle));camera.lookAt(0,2,0);

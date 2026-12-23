@@ -23,3 +23,4 @@ body{background:radial-gradient(ellipse at 38% 0%,#18313d,#07111b 55%,#050a12);c
 #engine{color:#8fdbff;font-size:11px}
 #trials{overflow:auto}#trials table{width:100%;white-space:nowrap}#trials td,#trials th{text-align:right;padding:6px 9px}#trials td:first-child,#trials th:first-child{text-align:left;position:sticky;left:0;background:#101c2c}#trials button[aria-pressed=true]{background:#86f8dc;color:#081828}
 #lab{margin:12px 0;font-size:13px;line-height:1.55}#lab p{margin:7px 0;color:#b1c6da}#lab a{color:#87f5ed}#trial-note{color:#a7fce9}#trial-label{color:#86f8dc}
+#fixed{margin:12px 0;font-size:13px;line-height:1.55}#fixed p{color:#bed3e0;margin:8px 0}#fixed table{white-space:nowrap;width:100%}#fixed td,#fixed th{padding:7px;text-align:right}#fixed button[aria-pressed=true]{background:#86f8dc;color:#081828}#fixed a{color:#86f8dc}

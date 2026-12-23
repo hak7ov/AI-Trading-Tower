@@ -21,7 +21,7 @@ def execute(a,j,d,sl,goal,step,fee,offset=0):
         end=i+1;break
     net=d*(out-entry)-fee(entry,out)
     norm=lambda p:round(100*(float(p)/a[0,0]-1),5)
-    return dict(entry_t=j*step+offset,exit_t=end*step+offset,entry_y=norm(entry),exit_y=norm(out),stop=norm(sl),target=norm(goal),side='CALL_SIGNAL' if d==1 else 'PUT_SIGNAL',exit=reason,minutes=(end-j)*step,return_pct=round(100*net/entry,6),R=round(net/risk,4),planned_R=round(abs(goal-entry)/risk,3))
+    return dict(entry_t=j*step+offset,exit_t=end*step+offset,entry_y=norm(entry),exit_y=norm(out),stop=norm(sl),target=norm(goal),side='CALL_SIGNAL' if d==1 else 'PUT_SIGNAL',exit=reason,minutes=(end-j)*step,return_pct=round(100*net/entry,6),R=round(float(net/risk),4),planned_R=round(abs(goal-entry)/risk,3))
 def qqq(frame):
     days=base.sessions(frame);rows=[];old=[]
     for i,(date,a) in enumerate(days[20:],20):
@@ -94,7 +94,7 @@ def metrics(rows):
     for x in t:
         assert 0<x['minutes']<=60 and x['exit'] in ('TIME','TP','SL')
         eq*=1+x['return_pct']/100;peak=max(peak,eq);dd=max(dd,1-eq/peak)
-    return dict(days=len(rows),n=len(t),wins=sum(x['R']>0 for x in t),r=round(sum(x['R'] for x in t),3),net=round((eq-1)*100,4),dd=round(dd*100,4),avg_min=round(sum(x['minutes'] for x in t)/len(t),1) if t else None,**{k:sum(x['exit']==k for x in t) for k in ['TP','SL','TIME']})
+    return dict(days=len(rows),n=len(t),wins=sum(bool(x['R']>0) for x in t),r=round(sum(x['R'] for x in t),3),net=round((eq-1)*100,4),dd=round(dd*100,4),avg_min=round(sum(x['minutes'] for x in t)/len(t),1) if t else None,**{k:sum(x['exit']==k for x in t) for k in ['TP','SL','TIME']})
 def test():
     a=np.tile([100.,101.,99.,100.],(180,1));fee=lambda x,y:0
     assert execute(a,1,1,99,101,1,fee)['exit']=='SL'

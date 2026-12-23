@@ -1,0 +1,31 @@
+name: Fixed targets – QQQ and NQ sweeps
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/targets.yml'
+      - 'tower/targets.py'
+permissions:
+  contents: write
+concurrency:
+  group: fixed-targets
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install yfinance
+      - run: python tower/targets.py
+      - name: Publish simulated aggregate metrics and signal times
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tower/targets.json tower/archive/
+          git diff --cached --quiet || git commit -m 'Archive fixed target research'
+          git pull --rebase
+          git push

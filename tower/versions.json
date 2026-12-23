@@ -1,0 +1,349 @@
+{
+  "run": "51205104373-1",
+  "source": "11dedeee5a6641a325661e15ca38ad8995850861",
+  "data_hash": "40469d2381e83664b3f42d0c262e39e4c9ef021c05442922130335bf1908ae3a",
+  "updated": "2026-12-23T00:09:57.802306+00:00",
+  "first": "2026-10-27",
+  "split": "2026-12-04",
+  "last": "2026-12-22",
+  "train_days": 26,
+  "test_days": 13,
+  "pick": 1,
+  "versions": [
+    {
+      "id": 1,
+      "parent": 0,
+      "title": "Noise Band · Basis",
+      "rules": {},
+      "train": {
+        "n": 10,
+        "wins": 7,
+        "net": 8.149,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.7932
+      },
+      "hold": {
+        "n": 5,
+        "wins": 4,
+        "net": 1.452,
+        "dd": 0.436,
+        "worst": -0.43642,
+        "mean": 0.2894
+      },
+      "all": {
+        "n": 15,
+        "wins": 11,
+        "net": 9.719,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.6253
+      },
+      "groups": {
+        "morning": {
+          "n": 11,
+          "wins": 7,
+          "net": 7.084,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 0.631
+        },
+        "late": {
+          "n": 4,
+          "wins": 4,
+          "net": 2.46,
+          "dd": 0,
+          "worst": 0.37103,
+          "mean": 0.6097
+        },
+        "call": {
+          "n": 6,
+          "wins": 4,
+          "net": 0.864,
+          "dd": 0.855,
+          "worst": -0.43642,
+          "mean": 0.1444
+        },
+        "put": {
+          "n": 9,
+          "wins": 7,
+          "net": 8.779,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 0.9459
+        }
+      },
+      "trail_exits": 0
+    },
+    {
+      "id": 2,
+      "parent": 1,
+      "title": "Zweiter 5-Minuten-Schluss bestätigt den Ausbruch",
+      "rules": {
+        "confirm": true
+      },
+      "train": {
+        "n": 9,
+        "wins": 6,
+        "net": 6.112,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.668
+      },
+      "hold": {
+        "n": 4,
+        "wins": 3,
+        "net": 0.85,
+        "dd": 0.436,
+        "worst": -0.43642,
+        "mean": 0.2125
+      },
+      "all": {
+        "n": 13,
+        "wins": 9,
+        "net": 7.014,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.5279
+      },
+      "groups": {
+        "morning": {
+          "n": 9,
+          "wins": 6,
+          "net": 6.48,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 0.7066
+        },
+        "late": {
+          "n": 4,
+          "wins": 3,
+          "net": 0.502,
+          "dd": 0.426,
+          "worst": -0.4257,
+          "mean": 0.1257
+        },
+        "call": {
+          "n": 6,
+          "wins": 4,
+          "net": 0.668,
+          "dd": 0.86,
+          "worst": -0.43642,
+          "mean": 0.1119
+        },
+        "put": {
+          "n": 7,
+          "wins": 5,
+          "net": 6.304,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 0.8844
+        }
+      },
+      "trail_exits": 0
+    },
+    {
+      "id": 3,
+      "parent": 1,
+      "title": "Letzter Einstieg um 12 Uhr ET",
+      "rules": {
+        "early": true
+      },
+      "train": {
+        "n": 7,
+        "wins": 4,
+        "net": 6.177,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.8694
+      },
+      "hold": {
+        "n": 4,
+        "wins": 3,
+        "net": 0.854,
+        "dd": 0.436,
+        "worst": -0.43642,
+        "mean": 0.2137
+      },
+      "all": {
+        "n": 11,
+        "wins": 7,
+        "net": 7.084,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.631
+      },
+      "groups": {
+        "morning": {
+          "n": 11,
+          "wins": 7,
+          "net": 7.084,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 0.631
+        },
+        "late": {
+          "n": 0,
+          "wins": 0,
+          "net": 0.0,
+          "dd": 0,
+          "worst": null,
+          "mean": null
+        },
+        "call": {
+          "n": 5,
+          "wins": 3,
+          "net": 0.397,
+          "dd": 0.855,
+          "worst": -0.43642,
+          "mean": 0.0802
+        },
+        "put": {
+          "n": 6,
+          "wins": 4,
+          "net": 6.661,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 1.09
+        }
+      },
+      "trail_exits": 0
+    },
+    {
+      "id": 4,
+      "parent": 1,
+      "title": "Trailing ab 0,5 ATR statt 4 ATR",
+      "rules": {
+        "trail": 0.5
+      },
+      "train": {
+        "n": 10,
+        "wins": 7,
+        "net": 5.553,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.5465
+      },
+      "hold": {
+        "n": 5,
+        "wins": 4,
+        "net": 1.452,
+        "dd": 0.436,
+        "worst": -0.43642,
+        "mean": 0.2894
+      },
+      "all": {
+        "n": 15,
+        "wins": 11,
+        "net": 7.085,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.4608
+      },
+      "groups": {
+        "morning": {
+          "n": 11,
+          "wins": 7,
+          "net": 4.386,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 0.3955
+        },
+        "late": {
+          "n": 4,
+          "wins": 4,
+          "net": 2.586,
+          "dd": 0,
+          "worst": 0.46567,
+          "mean": 0.6405
+        },
+        "call": {
+          "n": 6,
+          "wins": 4,
+          "net": 0.864,
+          "dd": 0.855,
+          "worst": -0.43642,
+          "mean": 0.1444
+        },
+        "put": {
+          "n": 9,
+          "wins": 7,
+          "net": 6.168,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 0.6717
+        }
+      },
+      "trail_exits": 3
+    },
+    {
+      "id": 5,
+      "parent": 1,
+      "title": "Neustart ab V1 · Volumen über dem Median der letzten 20 Sitzungen zur selben Uhrzeit",
+      "rules": {
+        "volume": true
+      },
+      "train": {
+        "n": 10,
+        "wins": 7,
+        "net": 8.144,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.7928
+      },
+      "hold": {
+        "n": 5,
+        "wins": 4,
+        "net": 1.042,
+        "dd": 0.436,
+        "worst": -0.43642,
+        "mean": 0.2083
+      },
+      "all": {
+        "n": 15,
+        "wins": 11,
+        "net": 9.271,
+        "dd": 0.964,
+        "worst": -0.87531,
+        "mean": 0.5979
+      },
+      "groups": {
+        "morning": {
+          "n": 11,
+          "wins": 7,
+          "net": 7.08,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 0.6305
+        },
+        "late": {
+          "n": 4,
+          "wins": 4,
+          "net": 2.047,
+          "dd": 0,
+          "worst": 0.18662,
+          "mean": 0.5083
+        },
+        "call": {
+          "n": 6,
+          "wins": 4,
+          "net": 0.864,
+          "dd": 0.855,
+          "worst": -0.43642,
+          "mean": 0.1444
+        },
+        "put": {
+          "n": 9,
+          "wins": 7,
+          "net": 8.335,
+          "dd": 0.964,
+          "worst": -0.87531,
+          "mean": 0.9003
+        }
+      },
+      "trail_exits": 0
+    }
+  ],
+  "cost_bps_per_side": 1,
+  "selection": "train net minus closed drawdown, min 3 trades and 60% of V1 count, tie earliest; exploratory ETF proxy"
+}

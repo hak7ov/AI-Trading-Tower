@@ -77,7 +77,7 @@ def futures(yf):
         time.sleep(.5)
     if not parts:return [],dict(errors=errors)
     f=pd.concat(parts).sort_index();f=f[~f.index.duplicated(keep='last')][['Open','High','Low','Close']].dropna()
-    rows=[];skipped={}
+    rows=[];skipped={};partial={}
     for dt in pd.date_range(now.normalize()-pd.Timedelta(days=27),now.normalize(),freq='D'):
         if dt.weekday()>4 or dt+pd.Timedelta(hours=12)>now:continue
         date=str(dt.date());ref=dt-pd.Timedelta(days=1)
@@ -85,10 +85,14 @@ def futures(yf):
             return f.reindex(pd.date_range(start,end,freq='min',inclusive='left')).to_numpy()
         asia=window(ref+pd.Timedelta(hours=20),dt);lon=window(dt+pd.Timedelta(hours=2),dt+pd.Timedelta(hours=5));a=window(dt+pd.Timedelta(hours=9),dt+pd.Timedelta(hours=12))
         counts=[int(np.isfinite(b).all(axis=1).sum()) for b in (asia,lon,a)]
-        if counts!=[240,180,180]:skipped[date]=counts;continue
+        if counts[0]<239 or counts[1:]!=[180,180]:skipped[date]=counts;continue
+        if counts[0]==239:
+            idx=int(np.where(~np.isfinite(asia).all(axis=1))[0][0])
+            partial[date]=str((ref+pd.Timedelta(hours=20,minutes=idx)).time())
+            asia=asia[np.isfinite(asia).all(axis=1)]
         levels={'Asia H':asia[:,1].max(),'Asia L':asia[:,2].min(),'London H':lon[:,1].max(),'London L':lon[:,2].min()}
         rows.append(nq(date,a,levels))
-    return rows,dict(errors=errors,skipped=skipped,minutes=len(f))
+    return rows,dict(errors=errors,skipped=skipped,asia_missing=partial,minutes=len(f))
 def metrics(rows):
     t=[r['trade'] for r in rows if r['trade']];eq=peak=1.;dd=0
     for x in t:

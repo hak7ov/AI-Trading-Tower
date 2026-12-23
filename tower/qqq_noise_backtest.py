@@ -37,7 +37,7 @@ def prior_atr(history):
     return float(np.mean([max(b[:,1].max()-b[:,2].min(), abs(b[:,1].max()-a[-1,3]), abs(b[:,2].min()-a[-1,3])) for a,b in zip(history[-6:-1],history[-5:])]))
 
 
-def simulate_day(day, a, history):
+def simulate_day(day, a, history, replay=None):
     if len(history)<20: return None
     atr = prior_atr(history)
     if atr<=0: return None
@@ -45,9 +45,17 @@ def simulate_day(day, a, history):
     noise = 1.25*np.mean([np.abs(x[:,3]-x[0,0]) for x in history[-20:]],axis=0)
     vol = np.cumsum(a[:,4]); vwap = np.divide(np.cumsum(((a[:,1]+a[:,2]+a[:,3])/3)*a[:,4]),vol,out=np.full(len(a),np.nan),where=vol>0)
     hi,lo = a[:3,1].max(),a[:3,2].min()
+    if replay is not None:
+        base=float(a[0,0])
+        norm=lambda x:round(100*(float(x)/base-1),2)
+        replay.update({"date":day,"points":[[0,0,None,None,None]]+[[5*(i+1),norm(a[i,3]), norm(vwap[i]) if np.isfinite(vwap[i]) else None, norm(base+noise[i]),norm(base-noise[i])] for i in range(78)],"range":[norm(lo),norm(hi)],"checks":[],"trade":None})
     for i in range(5,54,2):  # bar ending 10:00 ... 14:00 NY
         c=a[i,3]
         d=1 if c>max(hi+.3*atr,a[0,0]+noise[i],vwap[i]) else -1 if c<min(lo-.3*atr,a[0,0]-noise[i],vwap[i]) else 0
+        if replay is not None:
+            call=[bool(c>hi+.3*atr),bool(c>a[0,0]+noise[i]),bool(c>vwap[i])]
+            put=[bool(c<lo-.3*atr),bool(c<a[0,0]-noise[i]),bool(c<vwap[i])]
+            replay["checks"].append({"t":5*(i+1),"call":call,"put":put,"signal":int(d)})
         if not d: continue
         j=i+1 # execute at next bar open, never before signal close
         entry=float(a[j,0]); best=0.; exit_i=75; reason='TIME_1545'; exit_price=float(a[75,0]) # bar open at 15:45
@@ -63,15 +71,19 @@ def simulate_day(day, a, history):
         # Simulated signed underlying return (not buy/sell option return).
         gross=d*(exit_price-entry)/entry
         net=gross-SLIP*(1+exit_price/entry)
+        if replay is not None:
+            replay["trade"]={"entry_t":5*j,"exit_t":5*exit_i+(5 if reason=="TRAIL" else 0),"entry_y":norm(entry),"exit_y":norm(exit_price),"side":"CALL_SIGNAL" if d==1 else "PUT_SIGNAL","return_pct":round(100*net,5),"exit":reason}
         return {'date':day,'side':'CALL_SIGNAL' if d==1 else 'PUT_SIGNAL','entry_ny':f'{(570+5*j)//60:02}:{(570+5*j)%60:02}','exit_ny':f'{(570+5*exit_i)//60:02}:{(570+5*exit_i)%60:02}' if reason=='TIME_1545' else f'{(570+5*exit_i)//60:02}:{(570+5*exit_i)%60:02} bar','exit':reason,'return_pct':round(100*net,5)}
     return None
 
 
-def run(frame):
+def run(frame, replay_days=None):
     data=sessions(frame); trades=[]
     for i,(day,a) in enumerate(data):
         if i<WARMUP: continue
-        result=simulate_day(day,a,[x[1] for x in data[:i]])
+        detail={} if replay_days is not None else None
+        result=simulate_day(day,a,[x[1] for x in data[:i]],detail)
+        if detail: replay_days.append(detail)
         if result: trades.append(result)
     if len(data)<=WARMUP: raise ValueError(f'Only {len(data)} full sessions; need at least 21')
     r=[x['return_pct'] for x in trades]; eq=1.; peak=1.; dd=0.
@@ -89,6 +101,10 @@ def self_test():
     assert simulate_day('test',b,h)['side']=='PUT_SIGNAL'
     assert simulate_day('test',h[0],h) is None
     assert simulate_day('test',a,h[:19]) is None
+    detail={}; result=simulate_day('test',a,h,detail)
+    assert detail["trade"]["entry_t"]==30 and detail["trade"]["exit_t"]==375
+    assert detail["checks"][-1]["call"]==[True,True,True] and len(detail["points"])==79
+    assert detail["trade"]["return_pct"]==result["return_pct"]
     print('Synthetic rule checks passed (not market performance).')
 
 
@@ -96,7 +112,9 @@ def main():
     import yfinance as yf
     self_test()
     frame=yf.Ticker('QQQ').history(period='60d',interval='5m',auto_adjust=False,prepost=False,raise_errors=True,timeout=30)
-    report=run(frame)
+    replay_days=[]
+    report=run(frame,replay_days)
+    Path(__file__).with_name("qqq_replay.json").write_text(json.dumps({"mode":"NORMALIZED_QQQ_HISTORICAL_REPLAY","updated":report["updated"],"units":"percentage points vs session open, rounded; no raw quotes","days":replay_days},separators=(",",":"))+"\n")
     path=Path(__file__).with_name('qqq_noise_result.json'); path.write_text(json.dumps(report,indent=2)+'\n')
     summary='## QQQ Noise Band – ETF directional proxy, NOT options P&L\n\n'+ '\n'.join(f'- {k}: {v}' for k,v in report.items() if k not in ('trade_log','assumptions'))
     print(summary)

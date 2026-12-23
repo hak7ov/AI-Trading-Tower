@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qqq-noise.yml'
       - 'tower/qqq_noise_backtest.py'
+      - 'tower/versions.py'
 permissions:
   contents: write
 concurrency:
@@ -25,7 +26,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add tower/qqq_noise_result.json tower/qqq_replay.json
+          git add tower/qqq_noise_result.json tower/qqq_replay.json tower/versions.json tower/archive/
           git diff --cached --quiet || git commit -m 'Update QQQ noise band research metrics'
           git pull --rebase
           git push

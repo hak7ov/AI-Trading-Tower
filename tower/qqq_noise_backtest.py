@@ -37,7 +37,7 @@ def prior_atr(history):
     return float(np.mean([max(b[:,1].max()-b[:,2].min(), abs(b[:,1].max()-a[-1,3]), abs(b[:,2].min()-a[-1,3])) for a,b in zip(history[-6:-1],history[-5:])]))
 
 
-def simulate_day(day, a, history, replay=None):
+def simulate_day(day, a, history, replay=None, confirm=False, early=False, trail=4, volume=False):
     if len(history)<20: return None
     atr = prior_atr(history)
     if atr<=0: return None
@@ -49,13 +49,20 @@ def simulate_day(day, a, history, replay=None):
         base=float(a[0,0])
         norm=lambda x:round(100*(float(x)/base-1),2)
         replay.update({"date":day,"points":[[0,0,None,None,None]]+[[5*(i+1),norm(a[i,3]), norm(vwap[i]) if np.isfinite(vwap[i]) else None, norm(base+noise[i]),norm(base-noise[i])] for i in range(78)],"range":[norm(lo),norm(hi)],"checks":[],"trade":None})
-    for i in range(5,54,2):  # bar ending 10:00 ... 14:00 NY
+    for i in range(5,30 if early else 54,2):  # bar ending 10:00 ... 14:00 NY
         c=a[i,3]
         d=1 if c>max(hi+.3*atr,a[0,0]+noise[i],vwap[i]) else -1 if c<min(lo-.3*atr,a[0,0]-noise[i],vwap[i]) else 0
+        extra=[]
+        if confirm:
+            prev=a[i-1,3]
+            extra.append([bool(prev>max(hi+.3*atr,a[0,0]+noise[i-1],vwap[i-1])),bool(prev<min(lo-.3*atr,a[0,0]-noise[i-1],vwap[i-1]))])
+        if volume:
+            extra.append([bool(a[i,4]>np.median([b[i,4] for b in history[-20:]]))]*2)
+        if d and not all(f[0 if d==1 else 1] for f in extra):d=0
         if replay is not None:
             call=[bool(c>hi+.3*atr),bool(c>a[0,0]+noise[i]),bool(c>vwap[i])]
             put=[bool(c<lo-.3*atr),bool(c<a[0,0]-noise[i]),bool(c<vwap[i])]
-            replay["checks"].append({"t":5*(i+1),"call":call,"put":put,"signal":int(d)})
+            replay["checks"].append({"t":5*(i+1),"call":call+[f[0] for f in extra],"put":put+[f[1] for f in extra],"signal":int(d)})
         if not d: continue
         j=i+1 # execute at next bar open, never before signal close
         entry=float(a[j,0]); best=0.; exit_i=75; reason='TIME_1545'; exit_price=float(a[75,0]) # bar open at 15:45
@@ -63,7 +70,7 @@ def simulate_day(day, a, history, replay=None):
         # Trail calculated from closed 5-min bars, activates on following bar.
         for k in range(j,75):
             op,h,l,cl,_=a[k]
-            if best>=4*atr:
+            if best>=trail*atr:
                 stop=entry+d*best*.5
                 if (l<=stop if d==1 else h>=stop):
                     exit_price=float(min(op,stop) if d==1 else max(op,stop));exit_i=k;reason='TRAIL';break
@@ -116,6 +123,8 @@ def main():
     report=run(frame,replay_days)
     Path(__file__).with_name("qqq_replay.json").write_text(json.dumps({"mode":"NORMALIZED_QQQ_HISTORICAL_REPLAY","updated":report["updated"],"units":"percentage points vs session open, rounded; no raw quotes","days":replay_days},separators=(",",":"))+"\n")
     path=Path(__file__).with_name('qqq_noise_result.json'); path.write_text(json.dumps(report,indent=2)+'\n')
+    from versions import archive
+    archive(sessions(frame),simulate_day,report)
     summary='## QQQ Noise Band – ETF directional proxy, NOT options P&L\n\n'+ '\n'.join(f'- {k}: {v}' for k,v in report.items() if k not in ('trade_log','assumptions'))
     print(summary)
     if os.getenv('GITHUB_STEP_SUMMARY'):
